@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ────────────────────────────────────── */
+:root {
+  --bg-base:       #FFFFFF;
+  --bg-surface:    #F8F8F8;
+  --bg-elevated:   #F0F0F0;
+  --bg-dark:       #111111;
+  --border-subtle: #E8E8E8;
+  --border-active: #111111;
+  --accent-blue:   #2563EB;
+  --text-primary:  #000000;
+  --text-muted:    #777777;
+  --text-label:    #AAAAAA;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background-color: #FFFFFF;
+  color: #000000;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Blueprint BG (detail pages: subtle dot grid) ─────── */
+.blueprint-bg {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle, #DDDDDD 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Wireframe Card (content sections) ───────────────── */
+.wireframe-card {
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  transition: border-color 0.2s ease;
+}
+.wireframe-card:hover {
+  border-color: #000000;
+}
+
+/* ── Dark Card (project cards) ───────────────────────── */
+.dark-card {
+  background: var(--bg-dark);
+  transition: background 0.2s ease;
+}
+.dark-card:hover {
+  background: #1C1C1C;
+}
+
+/* ── Step Label ───────────────────────────────────────── */
+.step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-label);
+  display: block;
+}
+
+/* ── Section Label (larger section headers) ───────────── */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+
+/* ── Code Block ───────────────────────────────────────── */
+.code-block {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #93C5FD;
+  background: #0F172A;
+  border: 1px solid #1E293B;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  white-space: pre;
+}
+
+/* ── Admin Editor ─────────────────────────────────────── */
+.admin-editor {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #000000;
+  background: #FAFAFA;
+  border: 1px solid #000000;
+  padding: 0.75rem 1rem;
+  resize: vertical;
+  width: 100%;
+  outline: none;
+}
+.admin-editor:focus {
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: #FFFFFF; }
+::-webkit-scrollbar-thumb { background: #CCCCCC; border-radius: 2px; }
+
+/* ── Utilities ────────────────────────────────────────── */
+.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
