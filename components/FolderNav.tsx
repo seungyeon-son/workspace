@@ -10,25 +10,27 @@ const TABS: { id: Tab; label: string; href: string }[] = [
 
 export default function FolderNav({ active }: { active: Tab }) {
   return (
-    <nav className="px-6 sm:px-10 pt-5 flex items-end border-b border-[#C8C5BC]">
-      <div className="flex items-end gap-1">
-        {TABS.map(tab => (
-          <Link
-            key={tab.id}
-            href={tab.href}
-            className={`folder-tab ${tab.id === active ? 'active' : ''}`}
-          >
-            {tab.label}
-            {tab.id === active && (
-              <span className="inline-block w-1 h-1 rounded-full bg-current opacity-60" />
-            )}
-          </Link>
-        ))}
-      </div>
-      <div className="ml-auto mb-2 flex items-center gap-5 pb-1">
-        <span className="section-label">SY ·</span>
-        <span className="font-mono text-[10px] text-[#9A9690]">✦</span>
-        <span className="font-mono text-[10px] text-[#9A9690]">↗</span>
+    <nav className="border-b border-[#C8C4BB]">
+      <div className="container-wide pt-5 flex items-end">
+        <div className="flex items-end gap-1">
+          {TABS.map(tab => (
+            <Link
+              key={tab.id}
+              href={tab.href}
+              className={`folder-tab ${tab.id === active ? 'active' : ''}`}
+            >
+              {tab.label}
+              {tab.id === active && (
+                <span className="inline-block w-1 h-1 rounded-full bg-current opacity-60" />
+              )}
+            </Link>
+          ))}
+        </div>
+        <div className="ml-auto mb-2 flex items-center gap-4 pb-1">
+          <span className="section-label">손승연</span>
+          <span className="section-label opacity-40">·</span>
+          <span className="section-label">2024—2026</span>
+        </div>
       </div>
     </nav>
   )
