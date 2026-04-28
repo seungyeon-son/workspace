@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,24 +6,23 @@
 
 /* ── CSS Variables ────────────────────────────────────── */
 :root {
-  --bg-base:       #FFFFFF;
-  --bg-surface:    #F8F8F8;
-  --bg-elevated:   #F0F0F0;
-  --bg-dark:       #111111;
-  --border-subtle: #E8E8E8;
-  --border-active: #111111;
-  --accent-blue:   #2563EB;
-  --text-primary:  #000000;
-  --text-muted:    #777777;
-  --text-label:    #AAAAAA;
+  --bg-paper:      #ECEAE4;
+  --bg-surface:    #E4E1D9;
+  --bg-tab:        #DEDAD2;
+  --bg-tab-active: #ECEAE4;
+  --border:        #C8C5BC;
+  --border-dark:   #A8A59C;
+  --text-primary:  #1E1B16;
+  --text-muted:    #706C62;
+  --text-label:    #9A9690;
 }
 
 /* ── Base ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  background-color: #FFFFFF;
-  color: #000000;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -31,35 +30,23 @@ html {
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-paper);
 }
 
-/* ── Blueprint BG (detail pages: subtle dot grid) ─────── */
-.blueprint-bg {
-  background-color: #FFFFFF;
-  background-image: radial-gradient(circle, #DDDDDD 1px, transparent 1px);
-  background-size: 28px 28px;
+/* ── Font Utilities ───────────────────────────────────── */
+.font-serif   { font-family: 'Playfair Display', Georgia, serif; }
+.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Section / Step Labels ────────────────────────────── */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-label);
 }
 
-/* ── Wireframe Card (content sections) ───────────────── */
-.wireframe-card {
-  border: 1px solid var(--border-subtle);
-  background: #FFFFFF;
-  transition: border-color 0.2s ease;
-}
-.wireframe-card:hover {
-  border-color: #000000;
-}
-
-/* ── Dark Card (project cards) ───────────────────────── */
-.dark-card {
-  background: var(--bg-dark);
-  transition: background 0.2s ease;
-}
-.dark-card:hover {
-  background: #1C1C1C;
-}
-
-/* ── Step Label ───────────────────────────────────────── */
 .step-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.625rem;
@@ -69,13 +56,92 @@ body {
   display: block;
 }
 
-/* ── Section Label (larger section headers) ───────────── */
-.section-label {
+/* ── Folder Tab Nav ───────────────────────────────────── */
+.folder-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px 10px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.625rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-label);
+  background: var(--bg-tab);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+  bottom: -1px;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.folder-tab.active {
+  background: var(--bg-paper);
+  color: var(--text-primary);
+  border-color: var(--border-dark);
+  z-index: 2;
+}
+
+.folder-tab:not(.active):hover {
+  background: #E0DDD6;
+  color: var(--text-muted);
+}
+
+/* ── Document Card (Project Cards) ───────────────────────*/
+.doc-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background 0.2s ease;
+  position: relative;
+}
+
+.doc-card:hover {
+  border-color: var(--border-dark);
+  background: #E0DDD6;
+}
+
+/* doc-card corner fold */
+.doc-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(225deg, var(--bg-paper) 50%, transparent 50%);
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Blueprint BG (detail pages) ─────────────────────── */
+.blueprint-bg {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Wireframe Card ───────────────────────────────────── */
+.wireframe-card {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: border-color 0.2s ease;
+}
+.wireframe-card:hover {
+  border-color: var(--border-dark);
+}
+
+/* ── Dark Card (legacy compat) ───────────────────────── */
+.dark-card {
+  background: #1E1B16;
+  border: 1px solid #2E2B24;
+  transition: background 0.2s ease;
+}
+.dark-card:hover {
+  background: #242018;
 }
 
 /* ── Code Block ───────────────────────────────────────── */
@@ -110,9 +176,5 @@ body {
 
 /* ── Scrollbar ────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 3px; height: 3px; }
-::-webkit-scrollbar-track { background: #FFFFFF; }
-::-webkit-scrollbar-thumb { background: #CCCCCC; border-radius: 2px; }
-
-/* ── Utilities ────────────────────────────────────────── */
-.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-.font-mono    { font-family: 'JetBrains Mono', monospace; }
+::-webkit-scrollbar-track { background: var(--bg-paper); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

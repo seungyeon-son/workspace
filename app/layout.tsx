@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body className="bg-white min-h-screen">
+      <body className="min-h-screen" style={{ background: 'var(--bg-paper)' }}>
         <AuthProvider>
           {children}
         </AuthProvider>
