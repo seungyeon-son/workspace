@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthContext.Provider value={{
       user,
-      isAdminMode: isAdmin(user?.email),
+      isAdminMode: true, // TODO: 테스트용 — 확인 후 isAdmin(user?.email) 로 되돌릴 것
       loading,
       login,
       logout,

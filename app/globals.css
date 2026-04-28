@@ -1,26 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── CSS Variables ────────────────────────────────────── */
+/* ──────────────────────────────────────────────────────────
+   Design Tokens — Modern Kitsch · File Indexing
+   ────────────────────────────────────────────────────────── */
 :root {
-  /* 배경: 살짝 더 밝은 크림 → 텍스트 대비 향상 */
+  /* Paper / Surface */
   --bg-paper:      #F0EDE6;
   --bg-surface:    #E8E5DC;
   --bg-tab:        #DDD9D0;
   --bg-tab-active: #F0EDE6;
+  --bg-card-cream: #F5F2EA;
+
+  /* Borders */
   --border:        #C8C4BB;
   --border-dark:   #9A968D;
 
-  /* 텍스트: 기존 #706C62(3.8:1) → #5A5650(5.2:1) 으로 개선 */
+  /* Text */
   --text-primary:  #1E1B16;
   --text-muted:    #5A5650;
   --text-label:    #8A8680;
-
-  /* 인터랙티브 강조 */
   --ink:           #2C2820;
+
+  /* ── Kitsch Accent Palette (서브틀하게 사용) ──────────── */
+  --accent-yellow: #F2D14B;   /* 형광 옐로우 — 마스킹 테이프, NEW */
+  --accent-pink:   #E89AAE;   /* 더스티 핑크 — Brand/UI 라벨 */
+  --accent-cyan:   #7FB5C9;   /* 페이딩 시안 — Landing/Web */
+  --accent-green:  #A8B86C;   /* 모스 그린 — Done/완료 */
+  --accent-red:    #C44536;   /* 인주 레드 — 스템프 */
+  --accent-purple: #B8A1D9;   /* 라벤더 — Research */
+  --accent-orange: #E08E45;   /* 머스타드 — In Progress */
+
+  /* Tape (semi-transparent) */
+  --tape-yellow:   rgba(242, 209, 75, 0.78);
+  --tape-pink:     rgba(232, 154, 174, 0.72);
+  --tape-cyan:     rgba(127, 181, 201, 0.75);
+
+  /* Category color map (data-cat 속성용) */
+  --cat-landing:   var(--accent-cyan);
+  --cat-brand:     var(--accent-pink);
+  --cat-ui:        var(--accent-pink);
+  --cat-ux:        var(--accent-pink);
+  --cat-dev:       var(--accent-green);
+  --cat-research:  var(--accent-purple);
+  --cat-system:    var(--accent-orange);
+  --cat-default:   var(--text-label);
 }
 
 /* ── Base ─────────────────────────────────────────────── */
@@ -37,9 +64,14 @@ html {
 body {
   font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--bg-paper);
+  /* 미세한 종이 노이즈 (서브틀) */
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(154, 150, 141, 0.04) 0.5px, transparent 1px),
+    radial-gradient(circle at 75% 70%, rgba(154, 150, 141, 0.035) 0.5px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
 }
 
-/* ── 최대 너비 래퍼 (1400px) ──────────────────────────── */
+/* ── 1400px Wrapper ───────────────────────────────────── */
 .container-wide {
   max-width: 1400px;
   margin-left: auto;
@@ -59,6 +91,7 @@ body {
 .font-serif   { font-family: 'Playfair Display', Georgia, serif; }
 .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
 .font-mono    { font-family: 'JetBrains Mono', monospace; }
+.font-hand    { font-family: 'Caveat', cursive; }
 
 /* ── Section / Step Labels ────────────────────────────── */
 .section-label {
@@ -78,13 +111,67 @@ body {
   display: block;
 }
 
-/* ── Folder Tab Nav ───────────────────────────────────── */
+/* ── Catalog ID (SY-001 / 24.05) ──────────────────────── */
+.catalog-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px dashed var(--border-dark);
+  background: var(--bg-card-cream);
+  white-space: nowrap;
+}
+.catalog-id::before {
+  content: '◉';
+  color: var(--accent-red);
+  font-size: 0.55rem;
+  line-height: 1;
+}
+
+/* ── Color Category Label (chip with dot) ─────────────── */
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 3px 8px 3px 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  line-height: 1;
+}
+.cat-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat-default);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.04);
+}
+.cat-chip[data-cat="landing"]::before  { background: var(--cat-landing); }
+.cat-chip[data-cat="brand"]::before    { background: var(--cat-brand); }
+.cat-chip[data-cat="ui"]::before       { background: var(--cat-ui); }
+.cat-chip[data-cat="ux"]::before       { background: var(--cat-ux); }
+.cat-chip[data-cat="dev"]::before      { background: var(--cat-dev); }
+.cat-chip[data-cat="research"]::before { background: var(--cat-research); }
+.cat-chip[data-cat="system"]::before   { background: var(--cat-system); }
+
+/* ── Index Tab Color Edge (FolderNav 액센트) ──────────── */
 .folder-tab {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 8px 18px 9px;
+  gap: 7px;
+  padding: 9px 18px 10px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.625rem;
   letter-spacing: 0.2em;
@@ -96,8 +183,19 @@ body {
   border-radius: 4px 4px 0 0;
   cursor: pointer;
   bottom: -1px;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
   user-select: none;
+}
+
+.folder-tab::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--tab-color, var(--text-label));
+  opacity: 0.55;
+  border-radius: 4px 4px 0 0;
+  transition: opacity 0.15s, height 0.15s;
 }
 
 .folder-tab.active {
@@ -106,15 +204,21 @@ body {
   border-color: var(--border-dark);
   z-index: 2;
 }
+.folder-tab.active::before { opacity: 1; height: 4px; }
 
 .folder-tab:not(.active):hover {
   background: #E4E1D8;
   color: var(--text-muted);
+  transform: translateY(-1px);
+}
+
+.folder-tab .tab-num {
+  font-size: 0.55rem;
+  opacity: 0.55;
+  letter-spacing: 0.12em;
 }
 
 /* ── Buttons ──────────────────────────────────────────── */
-
-/* 아웃라인 버튼 — 기본 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -131,14 +235,12 @@ body {
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   white-space: nowrap;
 }
-
 .btn:hover {
   background: var(--ink);
   color: var(--bg-paper);
   border-color: var(--ink);
 }
 
-/* 채운 버튼 */
 .btn-filled {
   display: inline-flex;
   align-items: center;
@@ -154,15 +256,45 @@ body {
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-
 .btn-filled:hover {
   background: transparent;
   color: var(--ink);
 }
 
-/* ── Document Card (Project Cards) ───────────────────────*/
+/* ── Filter Chip (필터/정렬 인터페이스) ───────────────── */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-chip:hover {
+  border-color: var(--border-dark);
+  color: var(--text-primary);
+}
+.filter-chip[data-active="true"] {
+  background: var(--ink);
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+.filter-chip .count {
+  font-size: 0.55rem;
+  opacity: 0.55;
+  margin-left: 2px;
+}
+
+/* ── Document Card (Project Cards) ────────────────────── */
 .doc-card {
-  background: var(--bg-surface);
+  background: var(--bg-card-cream);
   border: 1px solid var(--border);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   position: relative;
@@ -170,7 +302,7 @@ body {
 
 .doc-card:hover {
   border-color: var(--border-dark);
-  box-shadow: 2px 3px 0 0 var(--border);
+  box-shadow: 3px 4px 0 0 var(--border);
   transform: translate(-1px, -1px);
 }
 
@@ -180,15 +312,15 @@ body {
   position: absolute;
   top: 0;
   right: 0;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   background: linear-gradient(225deg, var(--bg-paper) 50%, transparent 50%);
   border-left: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   z-index: 1;
 }
 
-/* ── View Badge (카드 내 보기 버튼) ───────────────────── */
+/* ── View Badge ───────────────────────────────────────── */
 .view-badge {
   display: inline-flex;
   align-items: center;
@@ -203,11 +335,164 @@ body {
   background: var(--bg-paper);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-
 .group:hover .view-badge {
   background: var(--ink);
   color: var(--bg-paper);
   border-color: var(--ink);
+}
+
+/* ──────────────────────────────────────────────────────────
+   KITSCH DECO — Tape · Pin · Stamp · Sticky
+   ────────────────────────────────────────────────────────── */
+
+/* 마스킹 테이프 (카드 위 비스듬히) */
+.tape {
+  position: absolute;
+  width: 64px;
+  height: 17px;
+  background: var(--tape-yellow);
+  box-shadow: 0 1px 2px rgba(46, 42, 32, 0.08);
+  pointer-events: none;
+  z-index: 3;
+  /* 양 옆 톱니 — clip-path */
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+.tape--yellow { background: var(--tape-yellow); }
+.tape--pink   { background: var(--tape-pink); }
+.tape--cyan   { background: var(--tape-cyan); }
+
+.tape--tl { top: -7px; left: 14px; transform: rotate(-6deg); }
+.tape--tr { top: -7px; right: 18px; transform: rotate(7deg); }
+.tape--tc { top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+
+/* 푸시핀 (카드 우상단) */
+.pin {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #F38B9E 0%, #C44536 60%, #872A1F 100%);
+  box-shadow:
+    0 1px 2px rgba(46, 42, 32, 0.32),
+    inset -1px -1px 1px rgba(0,0,0,0.2);
+  z-index: 4;
+  pointer-events: none;
+}
+.pin--yellow {
+  background: radial-gradient(circle at 30% 30%, #FBE89E 0%, #E0B82A 60%, #8C6F0F 100%);
+}
+.pin--cyan {
+  background: radial-gradient(circle at 30% 30%, #B6DDED 0%, #6FB3D2 60%, #3B6F8A 100%);
+}
+
+/* 스템프 (회전된 빨간 보더 + 텍스트) */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  border: 2px solid var(--accent-red);
+  padding: 4px 10px;
+  background: transparent;
+  font-weight: 700;
+  transform: rotate(-4deg);
+  /* 잉크 번짐 효과 */
+  opacity: 0.82;
+  text-shadow: 0.5px 0 0 rgba(196, 69, 54, 0.4);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.stamp--green { color: var(--accent-green); border-color: var(--accent-green); }
+.stamp--blue  { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+
+/* 스티키 노트 (Caveat 손글씨) */
+.sticky-note {
+  position: relative;
+  background: var(--accent-yellow);
+  background-image: linear-gradient(180deg, #FAE486 0%, #F2D14B 100%);
+  font-family: 'Caveat', cursive;
+  color: #4A3E0F;
+  padding: 14px 16px 16px;
+  box-shadow:
+    1px 2px 5px rgba(46, 42, 32, 0.12),
+    inset 0 -2px 4px rgba(196, 158, 30, 0.12);
+  transform: rotate(-1.2deg);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 50%; height: 24px;
+  background: var(--tape-yellow);
+  opacity: 0.55;
+  transform: translate(20%, -50%) rotate(-3deg);
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+/* 인덱스 라벨 (사이드 컬러 막대) */
+.index-bar {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--cat-default);
+  opacity: 0.85;
+}
+.index-bar[data-cat="landing"]  { background: var(--cat-landing); }
+.index-bar[data-cat="brand"]    { background: var(--cat-brand); }
+.index-bar[data-cat="ui"]       { background: var(--cat-ui); }
+.index-bar[data-cat="ux"]       { background: var(--cat-ux); }
+.index-bar[data-cat="dev"]      { background: var(--cat-dev); }
+.index-bar[data-cat="research"] { background: var(--cat-research); }
+.index-bar[data-cat="system"]   { background: var(--cat-system); }
+
+/* 인덱스 탭 (카드 우측에서 튀어나오는 라벨) */
+.index-tab {
+  position: absolute;
+  top: 22px;
+  right: -1px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--cat-default);
+  padding: 4px 8px 4px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  z-index: 2;
+  pointer-events: none;
+}
+.index-tab[data-cat="landing"]  { border-right-color: var(--cat-landing); }
+.index-tab[data-cat="brand"]    { border-right-color: var(--cat-brand); }
+.index-tab[data-cat="ui"]       { border-right-color: var(--cat-ui); }
+.index-tab[data-cat="ux"]       { border-right-color: var(--cat-ux); }
+.index-tab[data-cat="dev"]      { border-right-color: var(--cat-dev); }
+.index-tab[data-cat="research"] { border-right-color: var(--cat-research); }
+.index-tab[data-cat="system"]   { border-right-color: var(--cat-system); }
+
+/* 키치 마키 (좁은 줄에 모노 텍스트가 흐르는) */
+@keyframes marquee-x {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  gap: 1.6rem;
+  animation: marquee-x 40s linear infinite;
+}
+.marquee-wrap {
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 /* ── Blueprint BG (detail pages) ─────────────────────── */
@@ -223,9 +508,7 @@ body {
   background: var(--bg-surface);
   transition: border-color 0.2s ease;
 }
-.wireframe-card:hover {
-  border-color: var(--border-dark);
-}
+.wireframe-card:hover { border-color: var(--border-dark); }
 
 /* ── Dark Card (legacy compat) ───────────────────────── */
 .dark-card {
@@ -233,9 +516,7 @@ body {
   border: 1px solid #2E2B24;
   transition: background 0.2s ease;
 }
-.dark-card:hover {
-  background: #242018;
-}
+.dark-card:hover { background: #242018; }
 
 /* ── Code Block ───────────────────────────────────────── */
 .code-block {
@@ -271,3 +552,8 @@ body {
 ::-webkit-scrollbar { width: 3px; height: 3px; }
 ::-webkit-scrollbar-track { background: var(--bg-paper); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Reduced motion ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
